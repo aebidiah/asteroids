@@ -14,6 +14,11 @@ def main():
     clock = pygame.time.Clock()
     dt = 0.0
 
+    score = 0
+    font = pygame.font.Font(None, 32)
+    score_display = font.render(f"SCORE: {score}", True, (255, 255, 255))
+    score_rect = score_display.get_rect(topleft=(5,5))
+
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
@@ -46,10 +51,16 @@ def main():
             for shot in shots:
                 if asteroid.collides_with(shot):
                     log_event("asteroid_shot")
+                    score += asteroid.radius / ASTEROID_MIN_RADIUS
                     asteroid.split()
-                    shot.kill()
+                    shot.hit()
         for entity in drawable:
             entity.draw(screen)
+
+        #score.draw(screen)
+        score += dt
+        score_display = font.render(f"SCORE: {score:.0f}", True, (255,255,255))
+        screen.blit(score_display, score_rect)
 
         pygame.display.flip()
 
